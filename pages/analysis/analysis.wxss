@@ -1,6 +1,6 @@
 .mode-switch {
   display: flex;
-  background: rgba(15, 23, 42, 0.65);
+  background: #f1f5f9;
   border-radius: 12rpx;
   padding: 4rpx;
   gap: 4rpx;
@@ -8,22 +8,24 @@
 
 .mode-btn {
   font-size: 22rpx;
-  color: #94a3b8;
+  color: #64748b;
   padding: 8rpx 16rpx;
   border-radius: 10rpx;
 }
 
 .mode-btn-active {
-  background: rgba(99, 102, 241, 0.85);
-  color: #ffffff;
+  background: #ffffff;
+  color: #0f172a;
   font-weight: 600;
+  box-shadow: 0 2rpx 6rpx rgba(15, 23, 42, 0.08);
 }
 
 .chart-box {
   width: 100%;
   height: 440rpx;
-  background: rgba(15, 23, 42, 0.5);
-  border-radius: 20rpx;
+  background: #f8fafc;
+  border: 1rpx solid #edf2f7;
+  border-radius: 18rpx;
   padding: 12rpx;
   box-sizing: border-box;
 }
@@ -34,25 +36,26 @@
 }
 
 .score-badge {
-  font-size: 22rpx;
+  font-size: 21rpx;
   padding: 6rpx 16rpx;
   border-radius: 999rpx;
-  background: rgba(59, 130, 246, 0.16);
-  color: #93c5fd;
-  border: 1rpx solid rgba(59, 130, 246, 0.3);
+  background: #eff6ff;
+  color: #2563eb;
+  border: 1rpx solid #dbeafe;
+  font-weight: 500;
 }
 
 .summary-grid {
   display: flex;
-  gap: 16rpx;
+  gap: 14rpx;
   margin-bottom: 22rpx;
 }
 
 .summary-item {
   flex: 1;
-  background: rgba(15, 23, 42, 0.55);
-  border: 1rpx solid rgba(255, 255, 255, 0.06);
-  border-radius: 20rpx;
+  background: #f8fafc;
+  border: 1rpx solid #edf2f7;
+  border-radius: 18rpx;
   padding: 20rpx 12rpx;
   display: flex;
   flex-direction: column;
@@ -60,52 +63,52 @@
 }
 
 .summary-item-highlight {
-  background: linear-gradient(155deg, rgba(59, 130, 246, 0.25), rgba(99, 102, 241, 0.22));
-  border-color: rgba(96, 165, 250, 0.45);
+  background: #eff6ff;
+  border-color: #bfdbfe;
 }
 
 .summary-label {
   font-size: 22rpx;
-  color: #94a3b8;
+  color: #64748b;
 }
 
 .summary-ball {
   font-size: 44rpx;
   font-weight: 700;
-  color: #60a5fa;
+  color: #2563eb;
   margin: 8rpx 0 4rpx;
   font-variant-numeric: tabular-nums;
 }
 
 .summary-ball-cold {
-  color: #f87171;
+  color: #e11d48;
 }
 
 .summary-ball-rec {
-  color: #a5b4fc;
+  color: #1d4ed8;
 }
 
 .summary-sub {
   font-size: 20rpx;
-  color: #94a3b8;
+  color: #64748b;
 }
 
 .reason-box {
-  background: rgba(59, 130, 246, 0.1);
-  border-left: 6rpx solid #3b82f6;
+  background: #f8fafc;
+  border-left: 6rpx solid #2563eb;
   padding: 18rpx 20rpx;
   border-radius: 12rpx;
   font-size: 24rpx;
-  color: #e2e8f0;
+  color: #334155;
   line-height: 1.65;
   margin-bottom: 22rpx;
 }
 
 .markov-card {
-  background: rgba(15, 23, 42, 0.55);
-  border-radius: 18rpx;
+  background: #f8fafc;
+  border-radius: 16rpx;
   padding: 22rpx;
-  border: 1rpx solid rgba(168, 85, 247, 0.25);
+  border: 1rpx solid #e2e8f0;
 }
 
 .markov-header {
@@ -118,18 +121,18 @@
 .markov-title {
   font-size: 26rpx;
   font-weight: 600;
-  color: #e2e8f0;
+  color: #0f172a;
 }
 
 .markov-main {
   font-size: 28rpx;
   font-weight: 700;
-  color: #c084fc;
+  color: #2563eb;
 }
 
 .markov-desc {
   font-size: 23rpx;
-  color: #94a3b8;
+  color: #64748b;
   line-height: 1.55;
   margin-bottom: 14rpx;
 }
@@ -142,8 +145,9 @@
 
 .markov-chip {
   font-size: 22rpx;
-  color: #d8b4fe;
-  background: rgba(168, 85, 247, 0.16);
+  color: #1d4ed8;
+  background: #eff6ff;
+  border: 1rpx solid #dbeafe;
   padding: 6rpx 16rpx;
   border-radius: 999rpx;
 }
@@ -156,8 +160,8 @@
 }
 
 .blue-cell {
-  background: rgba(15, 23, 42, 0.55);
-  border: 1rpx solid rgba(255, 255, 255, 0.06);
+  background: #f8fafc;
+  border: 1rpx solid #edf2f7;
   border-radius: 16rpx;
   padding: 16rpx 10rpx;
   display: flex;
@@ -167,19 +171,19 @@
 
 .cell-omit {
   font-size: 21rpx;
-  color: #94a3b8;
+  color: #64748b;
   margin-top: 10rpx;
 }
 
 .cell-omit-hot {
-  color: #f87171;
+  color: #e11d48;
   font-weight: 600;
 }
 
 .bar-track {
   width: 82%;
   height: 8rpx;
-  background: rgba(255, 255, 255, 0.08);
+  background: #e2e8f0;
   border-radius: 999rpx;
   overflow: hidden;
   margin: 10rpx 0 8rpx;
@@ -187,13 +191,13 @@
 
 .bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, #3b82f6, #818cf8);
+  background: linear-gradient(90deg, #60a5fa, #2563eb);
   border-radius: 999rpx;
 }
 
 .cell-freq {
   font-size: 20rpx;
-  color: #64748b;
+  color: #94a3b8;
 }
 
 /* 红球冷热排行 */
@@ -207,7 +211,7 @@
 
 .rank-label {
   font-size: 24rpx;
-  color: #cbd5e1;
+  color: #334155;
   margin-bottom: 14rpx;
   font-weight: 600;
 }
@@ -219,7 +223,8 @@
 }
 
 .rank-chip {
-  background: rgba(15, 23, 42, 0.55);
+  background: #f8fafc;
+  border: 1rpx solid #edf2f7;
   border-radius: 14rpx;
   padding: 14rpx 6rpx;
   display: flex;
@@ -229,10 +234,10 @@
 
 .rank-meta {
   font-size: 20rpx;
-  color: #94a3b8;
+  color: #64748b;
   margin-top: 8rpx;
 }
 
 .rank-meta-cold {
-  color: #fca5a5;
+  color: #e11d48;
 }

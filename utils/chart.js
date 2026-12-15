@@ -3,8 +3,8 @@
  * 展示最近 20 期红球（1-33，左轴）与蓝球（1-16，右轴）走势
  */
 
-const RED_COLORS = ['#ef4444', '#f87171', '#fb923c', '#f59e0b', '#dc2626', '#fb7185'];
-const BLUE_COLOR = '#3b82f6';
+const RED_COLORS = ['#e11d48', '#f43f5e', '#fb7185', '#f97316', '#ea580c', '#be123c'];
+const BLUE_COLOR = '#2563eb';
 
 /**
  * 绘制最近 N 期红蓝球走势图
@@ -51,20 +51,20 @@ function drawTrendChart(canvas, historyList, options = {}) {
     const ratio = i / 4;
     const y = pad.top + (1 - ratio) * plotH;
 
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+    ctx.strokeStyle = 'rgba(15, 23, 42, 0.06)';
     ctx.beginPath();
     ctx.moveTo(pad.left, y);
     ctx.lineTo(width - pad.right, y);
     ctx.stroke();
 
     if (mode !== 'blue') {
-      ctx.fillStyle = '#f87171';
+      ctx.fillStyle = '#e11d48';
       ctx.textAlign = 'right';
       ctx.fillText(String(redTicks[i]), pad.left - 6, y + 3);
     }
 
     if (mode !== 'red') {
-      ctx.fillStyle = '#60a5fa';
+      ctx.fillStyle = '#2563eb';
       ctx.textAlign = 'left';
       ctx.fillText(String(blueTicks[i]), width - pad.right + 6, y + 3);
     }
@@ -73,12 +73,12 @@ function drawTrendChart(canvas, historyList, options = {}) {
   // 2. 顶部轴说明
   ctx.font = '10px sans-serif';
   if (mode !== 'blue') {
-    ctx.fillStyle = '#f87171';
+    ctx.fillStyle = '#e11d48';
     ctx.textAlign = 'left';
     ctx.fillText('红球(1-33)', pad.left, 13);
   }
   if (mode !== 'red') {
-    ctx.fillStyle = '#60a5fa';
+    ctx.fillStyle = '#2563eb';
     ctx.textAlign = 'right';
     ctx.fillText('蓝球(1-16)', width - pad.right, 13);
   }
@@ -139,7 +139,7 @@ function drawTrendChart(canvas, historyList, options = {}) {
     ctx.setLineDash([]);
 
     // 菱形节点
-    ctx.fillStyle = '#60a5fa';
+    ctx.fillStyle = '#2563eb';
     recent.forEach((item, idx) => {
       const x = getX(idx);
       const y = getBlueY(Number(item.back));

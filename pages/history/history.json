@@ -1,5 +1,5 @@
 {
   "navigationBarTitleText": "历史开奖记录",
   "enablePullDownRefresh": true,
-  "backgroundTextStyle": "light"
+  "backgroundTextStyle": "dark"
 }

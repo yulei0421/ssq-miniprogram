@@ -5,8 +5,8 @@
 .search-row {
   display: flex;
   align-items: center;
-  background: rgba(15, 23, 42, 0.65);
-  border: 1rpx solid rgba(255, 255, 255, 0.1);
+  background: #f8fafc;
+  border: 1rpx solid #e2e8f0;
   border-radius: 16rpx;
   padding: 0 22rpx;
   height: 76rpx;
@@ -14,24 +14,24 @@
 
 .search-input {
   flex: 1;
-  color: #f8fafc;
+  color: #0f172a;
   font-size: 26rpx;
   height: 76rpx;
 }
 
 .search-placeholder {
-  color: #64748b;
+  color: #94a3b8;
 }
 
 .clear-btn {
   font-size: 24rpx;
-  color: #818cf8;
+  color: #2563eb;
   padding-left: 16rpx;
 }
 
 .search-meta {
   font-size: 22rpx;
-  color: #94a3b8;
+  color: #64748b;
   margin-top: 14rpx;
 }
 
@@ -41,12 +41,12 @@
 
 .page-tag {
   font-size: 22rpx;
-  color: #94a3b8;
+  color: #64748b;
 }
 
 .history-item {
   padding: 22rpx 0;
-  border-bottom: 1rpx solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1rpx solid #f1f5f9;
 }
 
 .history-item:last-child {
@@ -69,24 +69,24 @@
 .issue-no {
   font-size: 28rpx;
   font-weight: 700;
-  color: #e2e8f0;
+  color: #0f172a;
   font-variant-numeric: tabular-nums;
 }
 
 .issue-date {
   font-size: 22rpx;
-  color: #64748b;
+  color: #94a3b8;
 }
 
 .item-metrics {
   font-size: 21rpx;
-  color: #94a3b8;
+  color: #64748b;
 }
 
 .empty-box {
   text-align: center;
   padding: 60rpx 0;
-  color: #64748b;
+  color: #94a3b8;
   font-size: 26rpx;
 }
 
@@ -96,7 +96,7 @@
   justify-content: space-between;
   margin-top: 24rpx;
   padding-top: 20rpx;
-  border-top: 1rpx solid rgba(255, 255, 255, 0.08);
+  border-top: 1rpx solid #f1f5f9;
 }
 
 .pager-btn {
@@ -105,11 +105,11 @@
 }
 
 .pager-btn[disabled] {
-  opacity: 0.4;
+  opacity: 0.45;
 }
 
 .pager-text {
   font-size: 26rpx;
-  color: #cbd5e1;
+  color: #334155;
   font-weight: 600;
 }

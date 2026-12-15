@@ -5,16 +5,16 @@
     "pages/history/history"
   ],
   "window": {
-    "backgroundTextStyle": "light",
-    "navigationBarBackgroundColor": "#0f172a",
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#ffffff",
     "navigationBarTitleText": "双色球数据中心",
-    "navigationBarTextStyle": "white",
-    "backgroundColor": "#0f172a"
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f7fa"
   },
   "tabBar": {
     "color": "#94a3b8",
-    "selectedColor": "#818cf8",
-    "backgroundColor": "#0b1120",
+    "selectedColor": "#2563eb",
+    "backgroundColor": "#ffffff",
     "borderStyle": "black",
     "list": [
       {
