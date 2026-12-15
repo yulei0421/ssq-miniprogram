@@ -1,0 +1,61 @@
+<view class="page-container">
+  <!-- 搜索栏 -->
+  <view class="glass-card search-card">
+    <view class="search-row">
+      <input
+        class="search-input"
+        placeholder="输入期号或日期搜索（如 2025 或 2025-12）"
+        placeholder-class="search-placeholder"
+        value="{{keyword}}"
+        bindinput="onSearchInput"
+      />
+      <text wx:if="{{keyword}}" class="clear-btn" bindtap="onClearSearch">清空</text>
+    </view>
+    <view class="search-meta">
+      共匹配 {{filteredTotal}} 期记录 · 每页 {{pageSize}} 期
+    </view>
+  </view>
+
+  <!-- 历史开奖列表 -->
+  <view class="glass-card list-card">
+    <view class="card-title-row">
+      <text class="card-title">📜 历史开奖明细</text>
+      <text class="page-tag">第 {{currentPage}} / {{totalPages}} 页</text>
+    </view>
+
+    <view wx:if="{{pageItems.length}}">
+      <view class="history-item" wx:for="{{pageItems}}" wx:key="issue">
+        <view class="item-top">
+          <view class="issue-wrap">
+            <text class="issue-no">第 {{item.issue}} 期</text>
+            <text class="issue-date">{{item.date}}</text>
+          </view>
+          <text class="item-metrics">和值 {{item.sum}} · 奇偶 {{item.oddEvenText}}</text>
+        </view>
+        <view class="balls-row balls-row-left">
+          <text class="ball ball-sm ball-red" wx:for="{{item.front}}" wx:for-item="red" wx:key="*this">{{red}}</text>
+          <text class="ball ball-sm ball-blue">{{item.back}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-box" wx:else>
+      未找到匹配的历史开奖记录
+    </view>
+
+    <!-- 分页控制栏 -->
+    <view class="pager-bar" wx:if="{{totalPages > 1}}">
+      <button
+        class="ghost-btn pager-btn"
+        disabled="{{currentPage <= 1}}"
+        bindtap="onPrevPage"
+      >上一页</button>
+      <text class="pager-text">{{currentPage}} / {{totalPages}}</text>
+      <button
+        class="ghost-btn pager-btn"
+        disabled="{{currentPage >= totalPages}}"
+        bindtap="onNextPage"
+      >下一页</button>
+    </view>
+  </view>
+</view>

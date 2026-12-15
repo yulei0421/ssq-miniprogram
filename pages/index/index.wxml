@@ -1,0 +1,156 @@
+<view class="page-container">
+  <!-- 顶部概览卡片 -->
+  <view class="glass-card hero-card">
+    <view class="hero-top">
+      <view>
+        <view class="hero-title">双色球数据中心</view>
+        <view class="hero-sub">数据来源：{{dataSource}}</view>
+      </view>
+      <button
+        class="ghost-btn sync-btn"
+        loading="{{syncing}}"
+        disabled="{{syncing}}"
+        bindtap="onSyncLatest"
+      >
+        {{syncing ? '同步中' : '同步最新'}}
+      </button>
+    </view>
+
+    <view class="stats-row">
+      <view class="stat-box">
+        <text class="stat-label">统计总期数</text>
+        <text class="stat-num">{{totalIssues}}</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-box">
+        <text class="stat-label">最新开奖期号</text>
+        <text class="stat-num">{{latestIssue}}</text>
+        <text class="stat-date">{{latestDate}}</text>
+      </view>
+    </view>
+
+    <view class="latest-draw" wx:if="{{latestFront.length}}">
+      <view class="latest-label">最新一期开奖号码</view>
+      <view class="balls-row">
+        <text class="ball ball-sm ball-red" wx:for="{{latestFront}}" wx:key="*this">{{item}}</text>
+        <text class="ball ball-sm ball-blue">{{latestBack}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 智能随机选号区域 -->
+  <view class="glass-card">
+    <view class="card-title-row">
+      <text class="card-title">🎲 智能随机选号</text>
+      <text class="tag-pill">历史排重</text>
+    </view>
+    <view class="card-subtitle">自动比对全部 {{totalIssues}} 期历史开奖，过滤已出现组合</view>
+
+    <view class="ticket-stage">
+      <view class="balls-row" wx:if="{{randomTicket}}">
+        <text
+          class="ball ball-red ball-pop"
+          wx:for="{{randomTicket.front}}"
+          wx:key="index"
+          style="animation-delay: {{index * 60}}ms"
+        >{{item}}</text>
+        <text
+          class="ball ball-blue ball-pop"
+          style="animation-delay: 360ms"
+        >{{randomTicket.back}}</text>
+      </view>
+      <view class="balls-row" wx:else>
+        <text class="ball ball-placeholder" wx:for="{{[1,2,3,4,5,6]}}" wx:key="*this">?</text>
+        <text class="ball ball-placeholder">?</text>
+      </view>
+    </view>
+
+    <view class="metrics-strip" wx:if="{{randomTicket}}">
+      <text class="metric-chip">和值 {{randomTicket.metrics.sum}}</text>
+      <text class="metric-chip">奇偶 {{randomTicket.metrics.oddEvenText}}</text>
+      <text class="metric-chip">大小 {{randomTicket.metrics.bigSmallText}}</text>
+      <text class="metric-chip">三区 {{randomTicket.metrics.zoneText}}</text>
+    </view>
+
+    <view class="action-bar">
+      <button class="primary-btn" hover-class="primary-btn-hover" bindtap="onGenerateRandom">
+        生成随机号码
+      </button>
+      <button
+        wx:if="{{randomTicket}}"
+        class="ghost-btn copy-btn"
+        data-source="random"
+        bindtap="onCopyTicket"
+      >复制号码</button>
+    </view>
+  </view>
+
+  <!-- 轻量算法智能预测（替代原残差网络） -->
+  <view class="glass-card">
+    <view class="card-title-row">
+      <text class="card-title">📊 轻量算法智能推荐</text>
+      <text class="tag-pill tag-purple">统计学模型</text>
+    </view>
+    <view class="card-subtitle">基于频次、遗漏值、马尔可夫链与常见形态区间综合计算</view>
+
+    <!-- 策略选择器 -->
+    <view class="strategy-tabs">
+      <view
+        wx:for="{{strategyList}}"
+        wx:key="key"
+        class="strategy-tab {{activeStrategy === item.key ? 'strategy-tab-active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onSelectStrategy"
+      >
+        {{item.label}}
+      </view>
+    </view>
+
+    <view class="action-bar">
+      <button class="primary-btn predict-btn" hover-class="primary-btn-hover" bindtap="onRunPredict">
+        {{predictTicket ? '重新计算推荐' : '开始算法运算'}}
+      </button>
+      <button
+        wx:if="{{predictTicket}}"
+        class="ghost-btn copy-btn"
+        data-source="predict"
+        bindtap="onCopyTicket"
+      >复制号码</button>
+    </view>
+
+    <view class="predict-result" wx:if="{{predictTicket}}">
+      <view class="predict-head">
+        <text class="predict-badge">{{predictTicket.strategyName}}</text>
+        <text class="predict-span">跨度 {{predictTicket.metrics.span}}</text>
+      </view>
+
+      <view class="balls-row predict-balls">
+        <text
+          class="ball ball-sm ball-red ball-pop"
+          wx:for="{{predictTicket.front}}"
+          wx:key="index"
+          style="animation-delay: {{index * 50}}ms"
+        >{{item}}</text>
+        <text
+          class="ball ball-sm ball-blue ball-pop"
+          style="animation-delay: 320ms"
+        >{{predictTicket.back}}</text>
+      </view>
+
+      <view class="metrics-strip">
+        <text class="metric-chip">和值 {{predictTicket.metrics.sum}}</text>
+        <text class="metric-chip">奇偶 {{predictTicket.metrics.oddEvenText}}</text>
+        <text class="metric-chip">大小 {{predictTicket.metrics.bigSmallText}}</text>
+        <text class="metric-chip">三区 {{predictTicket.metrics.zoneText}}</text>
+      </view>
+
+      <view class="strategy-desc">
+        💡 {{predictTicket.strategyDesc}}
+      </view>
+    </view>
+  </view>
+
+  <view class="disclaimer">
+    * 彩票开奖为独立随机事件，所有统计与算法推荐仅供娱乐与数据学习参考，请理性购彩
+  </view>
+</view>

@@ -1,0 +1,124 @@
+<view class="page-container">
+  <!-- 近期走势图（Canvas 2D） -->
+  <view class="glass-card">
+    <view class="card-title-row">
+      <text class="card-title">📈 近期走势分析</text>
+      <view class="mode-switch">
+        <text
+          wx:for="{{chartModes}}"
+          wx:key="key"
+          class="mode-btn {{chartMode === item.key ? 'mode-btn-active' : ''}}"
+          data-mode="{{item.key}}"
+          bindtap="onSwitchChartMode"
+        >{{item.label}}</text>
+      </view>
+    </view>
+    <view class="card-subtitle">最近 20 期红球（1-33）与蓝球（1-16）双轴分布趋势</view>
+
+    <view class="chart-box">
+      <canvas
+        type="2d"
+        id="trendCanvas"
+        class="trend-canvas"
+      ></canvas>
+    </view>
+  </view>
+
+  <!-- 蓝球综合深度分析 -->
+  <view class="glass-card" wx:if="{{blueAnalysis}}">
+    <view class="card-title-row">
+      <text class="card-title">🔵 蓝球综合深度分析</text>
+      <text class="score-badge">加权模型</text>
+    </view>
+    <view class="card-subtitle">基于历史频次（60%）与遗漏周期（40%）综合评估</view>
+
+    <view class="summary-grid">
+      <view class="summary-item">
+        <text class="summary-label">当前热号</text>
+        <text class="summary-ball">{{blueAnalysis.hotBall}}</text>
+        <text class="summary-sub">出现 {{blueAnalysis.hotCount}} 次</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-label">遗漏之王</text>
+        <text class="summary-ball summary-ball-cold">{{blueAnalysis.coldBall}}</text>
+        <text class="summary-sub">{{blueAnalysis.coldOmit}} 期未出</text>
+      </view>
+      <view class="summary-item summary-item-highlight">
+        <text class="summary-label">综合推荐</text>
+        <text class="summary-ball summary-ball-rec">{{blueAnalysis.recommendedBall}}</text>
+        <text class="summary-sub">评分 {{blueAnalysis.recommendedScore}}</text>
+      </view>
+    </view>
+
+    <view class="reason-box">
+      💡 推荐理由：{{blueAnalysis.reason}}
+    </view>
+
+    <!-- 马尔可夫链状态转移 -->
+    <view class="markov-card" wx:if="{{markov}}">
+      <view class="markov-header">
+        <text class="markov-title">马尔可夫链预测（状态转移）</text>
+        <text class="markov-main">推荐 {{markov.predicted}}</text>
+      </view>
+      <view class="markov-desc">
+        上期蓝球为 {{markov.lastBlue}}，历史上其后最常衔接 {{markov.predicted}}（出现 {{markov.transitions}} 次，转移占比 {{markov.probability}}%）
+      </view>
+      <view class="markov-top-row" wx:if="{{markov.topCandidates.length}}">
+        <text class="markov-chip" wx:for="{{markov.topCandidates}}" wx:key="ball">
+          {{item.label}}号 · {{item.prob}}%
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 1-16 号蓝球遗漏与频次全景网格 -->
+  <view class="glass-card" wx:if="{{blueAnalysis}}">
+    <view class="card-title-row">
+      <text class="card-title">📋 1-16 号蓝球遗漏全景</text>
+    </view>
+    <view class="card-subtitle">遗漏超过 15 期标红提醒，进度条反映历史出现热度</view>
+
+    <view class="blue-grid">
+      <view class="blue-cell" wx:for="{{blueAnalysis.gridList}}" wx:key="ball">
+        <text class="ball ball-xs ball-blue">{{item.label}}</text>
+        <text class="cell-omit {{item.isHighOmit ? 'cell-omit-hot' : ''}}">遗漏 {{item.omit}} 期</text>
+        <view class="bar-track">
+          <view class="bar-fill" style="width: {{item.widthPct}}%"></view>
+        </view>
+        <text class="cell-freq">频次 {{item.count}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 红球冷热 Top 6 -->
+  <view class="glass-card" wx:if="{{redHotList.length}}">
+    <view class="card-title-row">
+      <text class="card-title">🔴 红球冷热排行（Top 6）</text>
+    </view>
+    <view class="card-subtitle">近 50 期高频活跃红球与当前最长遗漏红球</view>
+
+    <view class="red-rank-block">
+      <view class="rank-label">近 50 期最热红球</view>
+      <view class="rank-list">
+        <view class="rank-chip" wx:for="{{redHotList}}" wx:key="ball">
+          <text class="ball ball-xs ball-red">{{item.label}}</text>
+          <text class="rank-meta">{{item.recentCount}}次</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="red-rank-block">
+      <view class="rank-label">当前遗漏最长红球</view>
+      <view class="rank-list">
+        <view class="rank-chip" wx:for="{{redColdList}}" wx:key="ball">
+          <text class="ball ball-xs ball-red">{{item.label}}</text>
+          <text class="rank-meta rank-meta-cold">遗漏{{item.omit}}期</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="disclaimer">
+    * 统计指标基于历史开奖数据计算，仅供趋势观察与学习参考
+  </view>
+</view>
