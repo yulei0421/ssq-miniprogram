@@ -1,9 +1,14 @@
 {
-  "description": "双色球数据中心与统计分析小程序",
+  "description": "双色球与超级大乐透数据中心与统计分析小程序",
+  "cloudfunctionRoot": "cloudfunctions/",
   "packOptions": {
     "ignore": [
       {
         "value": "server",
+        "type": "folder"
+      },
+      {
+        "value": "cloudfunctions",
         "type": "folder"
       },
       {
@@ -38,7 +43,7 @@
   },
   "compileType": "miniprogram",
   "libVersion": "3.3.4",
-  "appid": "wx5c4e28ab3189918c",
+  "appid": "wxa7bf70ac7cc5597c",
   "projectname": "ssq-stats-miniprogram",
   "condition": {},
   "simulatorPluginLibVersion": {},

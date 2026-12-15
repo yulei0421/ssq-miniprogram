@@ -9,8 +9,57 @@ page {
 }
 
 .page-container {
-  padding: 24rpx 28rpx 48rpx;
+  padding: 20rpx 28rpx 48rpx;
   box-sizing: border-box;
+}
+
+/* 全局复用：顶部彩种切换滑动胶囊（双色球 / 超级大乐透） */
+.lottery-switcher {
+  position: relative;
+  display: flex;
+  background: #e9eef5;
+  border-radius: 999rpx;
+  padding: 6rpx;
+  margin-bottom: 24rpx;
+  overflow: hidden;
+}
+
+.lottery-slider {
+  position: absolute;
+  top: 6rpx;
+  left: 6rpx;
+  width: calc(50% - 6rpx);
+  height: 68rpx;
+  background: #ffffff;
+  border-radius: 999rpx;
+  box-shadow: 0 4rpx 12rpx rgba(15, 23, 42, 0.08);
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.26s cubic-bezier(0.25, 0.8, 0.25, 1);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.lottery-slider-right {
+  transform: translate3d(100%, 0, 0);
+}
+
+.lottery-switch-item {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  text-align: center;
+  height: 68rpx;
+  line-height: 68rpx;
+  font-size: 27rpx;
+  font-weight: 500;
+  color: #64748b;
+  border-radius: 999rpx;
+  transition: color 0.22s ease;
+}
+
+.lottery-switch-active {
+  color: #0f172a;
+  font-weight: 700;
 }
 
 /* 极简纯白卡片 */

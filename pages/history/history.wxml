@@ -1,10 +1,25 @@
 <view class="page-container">
+  <!-- 顶部彩种切换滑动胶囊 -->
+  <view class="lottery-switcher">
+    <view class="lottery-slider {{activeLottery === 'dlt' ? 'lottery-slider-right' : ''}}"></view>
+    <view
+      class="lottery-switch-item {{activeLottery === 'ssq' ? 'lottery-switch-active' : ''}}"
+      data-type="ssq"
+      bindtap="onSwitchLottery"
+    >双色球</view>
+    <view
+      class="lottery-switch-item {{activeLottery === 'dlt' ? 'lottery-switch-active' : ''}}"
+      data-type="dlt"
+      bindtap="onSwitchLottery"
+    >超级大乐透</view>
+  </view>
+
   <!-- 搜索栏 -->
   <view class="glass-card search-card">
     <view class="search-row">
       <input
         class="search-input"
-        placeholder="输入期号或日期搜索（如 2025 或 2025-12）"
+        placeholder="输入期号或日期搜索（如 26143 或 2026-12）"
         placeholder-class="search-placeholder"
         value="{{keyword}}"
         bindinput="onSearchInput"
@@ -12,7 +27,7 @@
       <text wx:if="{{keyword}}" class="clear-btn" bindtap="onClearSearch">清空</text>
     </view>
     <view class="search-meta">
-      共匹配 {{filteredTotal}} 期记录 · 每页 {{pageSize}} 期
+      {{lotteryName}} · 共匹配 {{filteredTotal}} 期记录 · 每页 {{pageSize}} 期
     </view>
   </view>
 
@@ -33,8 +48,8 @@
           <text class="item-metrics">和值 {{item.sum}} · 奇偶 {{item.oddEvenText}}</text>
         </view>
         <view class="balls-row balls-row-left">
-          <text class="ball ball-sm ball-red" wx:for="{{item.front}}" wx:for-item="red" wx:key="*this">{{red}}</text>
-          <text class="ball ball-sm ball-blue">{{item.back}}</text>
+          <text class="ball ball-sm ball-red" wx:for="{{item.front}}" wx:for-item="frontBall" wx:key="*this">{{frontBall}}</text>
+          <text class="ball ball-sm ball-blue" wx:for="{{item.back}}" wx:for-item="backBall" wx:key="*this">{{backBall}}</text>
         </view>
       </view>
     </view>

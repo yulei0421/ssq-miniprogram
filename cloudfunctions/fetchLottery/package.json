@@ -1,0 +1,6 @@
+{
+  "name": "fetchLottery",
+  "version": "1.0.0",
+  "description": "双色球与超级大乐透官方开奖数据云函数（零第三方依赖）",
+  "main": "index.js"
+}

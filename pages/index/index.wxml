@@ -1,9 +1,24 @@
 <view class="page-container">
+  <!-- 顶部彩种切换滑动胶囊 -->
+  <view class="lottery-switcher">
+    <view class="lottery-slider {{activeLottery === 'dlt' ? 'lottery-slider-right' : ''}}"></view>
+    <view
+      class="lottery-switch-item {{activeLottery === 'ssq' ? 'lottery-switch-active' : ''}}"
+      data-type="ssq"
+      bindtap="onSwitchLottery"
+    >双色球</view>
+    <view
+      class="lottery-switch-item {{activeLottery === 'dlt' ? 'lottery-switch-active' : ''}}"
+      data-type="dlt"
+      bindtap="onSwitchLottery"
+    >超级大乐透</view>
+  </view>
+
   <!-- 顶部概览卡片 -->
   <view class="glass-card hero-card">
     <view class="hero-top">
       <view>
-        <view class="hero-title">双色球数据中心</view>
+        <view class="hero-title">{{lotteryName}}数据中心</view>
         <view class="hero-sub">数据来源：{{dataSource}}</view>
       </view>
       <button
@@ -33,7 +48,7 @@
       <view class="latest-label">最新一期开奖号码</view>
       <view class="balls-row">
         <text class="ball ball-sm ball-red" wx:for="{{latestFront}}" wx:key="*this">{{item}}</text>
-        <text class="ball ball-sm ball-blue">{{latestBack}}</text>
+        <text class="ball ball-sm ball-blue" wx:for="{{latestBack}}" wx:key="*this">{{item}}</text>
       </view>
     </view>
   </view>
@@ -56,12 +71,14 @@
         >{{item}}</text>
         <text
           class="ball ball-blue ball-pop"
-          style="animation-delay: 360ms"
-        >{{randomTicket.back}}</text>
+          wx:for="{{randomTicket.back}}"
+          wx:key="index"
+          style="animation-delay: {{(randomTicket.front.length + index) * 60}}ms"
+        >{{item}}</text>
       </view>
       <view class="balls-row" wx:else>
-        <text class="ball ball-placeholder" wx:for="{{[1,2,3,4,5,6]}}" wx:key="*this">?</text>
-        <text class="ball ball-placeholder">?</text>
+        <text class="ball ball-placeholder" wx:for="{{placeholderFront}}" wx:key="*this">?</text>
+        <text class="ball ball-placeholder" wx:for="{{placeholderBack}}" wx:key="*this">?</text>
       </view>
     </view>
 
@@ -85,7 +102,7 @@
     </view>
   </view>
 
-  <!-- 轻量算法智能预测（替代原残差网络） -->
+  <!-- 轻量算法智能预测 -->
   <view class="glass-card">
     <view class="card-title-row">
       <text class="card-title">📊 轻量算法智能推荐</text>
@@ -93,7 +110,6 @@
     </view>
     <view class="card-subtitle">基于频次、遗漏值、马尔可夫链与常见形态区间综合计算</view>
 
-    <!-- 策略选择器 -->
     <view class="strategy-tabs">
       <view
         wx:for="{{strategyList}}"
@@ -133,8 +149,10 @@
         >{{item}}</text>
         <text
           class="ball ball-sm ball-blue ball-pop"
-          style="animation-delay: 320ms"
-        >{{predictTicket.back}}</text>
+          wx:for="{{predictTicket.back}}"
+          wx:key="index"
+          style="animation-delay: {{(predictTicket.front.length + index) * 50}}ms"
+        >{{item}}</text>
       </view>
 
       <view class="metrics-strip">

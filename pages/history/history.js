@@ -1,9 +1,11 @@
-const { calcTicketMetrics } = require('../../utils/common');
+const { calcTicketMetrics, getLotteryConfig } = require('../../utils/common');
 
 const app = getApp();
 
 Page({
   data: {
+    activeLottery: 'ssq',
+    lotteryName: '双色球',
     keyword: '',
     currentPage: 1,
     pageSize: 20,
@@ -12,19 +14,57 @@ Page({
     pageItems: []
   },
 
+  onLoad() {
+    this._onDataUpdated = (payload) => {
+      const currentType = app.globalData.activeLottery || 'ssq';
+      if (!payload || payload.lotteryType === currentType) {
+        this.updateList();
+      }
+    };
+    app.subscribeDataUpdate(this._onDataUpdated);
+  },
+
+  onUnload() {
+    if (this._onDataUpdated) {
+      app.unsubscribeDataUpdate(this._onDataUpdated);
+    }
+  },
+
   onShow() {
-    this.updateList();
+    const switched = this.data.activeLottery !== app.globalData.activeLottery;
+    if (switched) {
+      this.setData({ currentPage: 1, keyword: '' }, () => this.updateList());
+    } else {
+      this.updateList();
+    }
   },
 
   onPullDownRefresh() {
-    app.refreshDrawData().then((res) => {
-      this.updateList();
-      wx.showToast({
-        title: res.message,
-        icon: res.synced ? 'success' : 'none'
+    const type = app.globalData.activeLottery || 'ssq';
+    app
+      .refreshDrawData(type)
+      .then((res) => {
+        this.updateList();
+        wx.showToast({
+          title: res.message,
+          icon: res.synced ? 'success' : 'none'
+        });
+      })
+      .finally(() => {
+        wx.stopPullDownRefresh();
       });
-    }).finally(() => {
-      wx.stopPullDownRefresh();
+  },
+
+  onSwitchLottery(e) {
+    const type = e.currentTarget.dataset.type;
+    if (type === this.data.activeLottery) return;
+    app.setActiveLottery(type);
+    if (wx.vibrateShort) {
+      wx.vibrateShort({ type: 'light' });
+    }
+    this.setData({ activeLottery: type, currentPage: 1, keyword: '' });
+    wx.nextTick(() => {
+      this.updateList();
     });
   },
 
@@ -66,7 +106,9 @@ Page({
    * 过滤并分页计算当前页展示数据
    */
   updateList() {
-    const all = app.globalData.historyList || [];
+    const type = app.globalData.activeLottery || 'ssq';
+    const cfg = getLotteryConfig(type);
+    const all = app.getCurrentLotteryState(type).historyList || [];
     const kw = this.data.keyword.toLowerCase();
     const filtered = kw
       ? all.filter(
@@ -80,7 +122,7 @@ Page({
     const safePage = Math.min(this.data.currentPage, totalPages);
     const start = (safePage - 1) * this.data.pageSize;
     const slice = filtered.slice(start, start + this.data.pageSize).map((item) => {
-      const m = calcTicketMetrics(item.front);
+      const m = calcTicketMetrics(item.front, type);
       return {
         ...item,
         sum: m.sum,
@@ -89,6 +131,8 @@ Page({
     });
 
     this.setData({
+      activeLottery: type,
+      lotteryName: cfg.name,
       currentPage: safePage,
       totalPages,
       filteredTotal: filtered.length,

@@ -88,6 +88,11 @@
   color: #1d4ed8;
 }
 
+.summary-ball-compact {
+  font-size: 34rpx;
+  line-height: 54rpx;
+}
+
 .summary-sub {
   font-size: 20rpx;
   color: #64748b;

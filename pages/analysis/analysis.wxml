@@ -1,4 +1,19 @@
 <view class="page-container">
+  <!-- 顶部彩种切换滑动胶囊 -->
+  <view class="lottery-switcher">
+    <view class="lottery-slider {{activeLottery === 'dlt' ? 'lottery-slider-right' : ''}}"></view>
+    <view
+      class="lottery-switch-item {{activeLottery === 'ssq' ? 'lottery-switch-active' : ''}}"
+      data-type="ssq"
+      bindtap="onSwitchLottery"
+    >双色球</view>
+    <view
+      class="lottery-switch-item {{activeLottery === 'dlt' ? 'lottery-switch-active' : ''}}"
+      data-type="dlt"
+      bindtap="onSwitchLottery"
+    >超级大乐透</view>
+  </view>
+
   <!-- 近期走势图（Canvas 2D） -->
   <view class="glass-card">
     <view class="card-title-row">
@@ -13,7 +28,7 @@
         >{{item.label}}</text>
       </view>
     </view>
-    <view class="card-subtitle">最近 20 期红球（1-33）与蓝球（1-16）双轴分布趋势</view>
+    <view class="card-subtitle">最近 20 期{{frontLabel}}（1-{{frontMax}}）与{{backLabel}}（1-{{backMax}}）双轴趋势</view>
 
     <view class="chart-box">
       <canvas
@@ -24,10 +39,10 @@
     </view>
   </view>
 
-  <!-- 蓝球综合深度分析 -->
-  <view class="glass-card" wx:if="{{blueAnalysis}}">
+  <!-- 后区/蓝球综合深度分析 -->
+  <view class="glass-card" wx:if="{{backAnalysis}}">
     <view class="card-title-row">
-      <text class="card-title">🔵 蓝球综合深度分析</text>
+      <text class="card-title">🔵 {{backLabel}}综合深度分析</text>
       <text class="score-badge">加权模型</text>
     </view>
     <view class="card-subtitle">基于历史频次（60%）与遗漏周期（40%）综合评估</view>
@@ -35,23 +50,23 @@
     <view class="summary-grid">
       <view class="summary-item">
         <text class="summary-label">当前热号</text>
-        <text class="summary-ball">{{blueAnalysis.hotBall}}</text>
-        <text class="summary-sub">出现 {{blueAnalysis.hotCount}} 次</text>
+        <text class="summary-ball">{{backAnalysis.hotBall}}</text>
+        <text class="summary-sub">出现 {{backAnalysis.hotCount}} 次</text>
       </view>
       <view class="summary-item">
         <text class="summary-label">遗漏之王</text>
-        <text class="summary-ball summary-ball-cold">{{blueAnalysis.coldBall}}</text>
-        <text class="summary-sub">{{blueAnalysis.coldOmit}} 期未出</text>
+        <text class="summary-ball summary-ball-cold">{{backAnalysis.coldBall}}</text>
+        <text class="summary-sub">{{backAnalysis.coldOmit}} 期未出</text>
       </view>
       <view class="summary-item summary-item-highlight">
         <text class="summary-label">综合推荐</text>
-        <text class="summary-ball summary-ball-rec">{{blueAnalysis.recommendedBall}}</text>
-        <text class="summary-sub">评分 {{blueAnalysis.recommendedScore}}</text>
+        <text class="summary-ball summary-ball-rec {{activeLottery === 'dlt' ? 'summary-ball-compact' : ''}}">{{backAnalysis.recommendedBall}}</text>
+        <text class="summary-sub">评分 {{backAnalysis.recommendedScore}}</text>
       </view>
     </view>
 
     <view class="reason-box">
-      💡 推荐理由：{{blueAnalysis.reason}}
+      💡 推荐理由：{{backAnalysis.reason}}
     </view>
 
     <!-- 马尔可夫链状态转移 -->
@@ -61,7 +76,7 @@
         <text class="markov-main">推荐 {{markov.predicted}}</text>
       </view>
       <view class="markov-desc">
-        上期蓝球为 {{markov.lastBlue}}，历史上其后最常衔接 {{markov.predicted}}（出现 {{markov.transitions}} 次，转移占比 {{markov.probability}}%）
+        上期{{backLabel}}为 {{markov.lastBack}}，历史上其后高频衔接 {{markov.predicted}}（首选转移占比 {{markov.probability}}%）
       </view>
       <view class="markov-top-row" wx:if="{{markov.topCandidates.length}}">
         <text class="markov-chip" wx:for="{{markov.topCandidates}}" wx:key="ball">
@@ -71,15 +86,15 @@
     </view>
   </view>
 
-  <!-- 1-16 号蓝球遗漏与频次全景网格 -->
-  <view class="glass-card" wx:if="{{blueAnalysis}}">
+  <!-- 1-16 / 1-12 号后区遗漏与频次全景网格 -->
+  <view class="glass-card" wx:if="{{backAnalysis}}">
     <view class="card-title-row">
-      <text class="card-title">📋 1-16 号蓝球遗漏全景</text>
+      <text class="card-title">📋 1-{{backAnalysis.backMax}} 号{{backLabel}}遗漏全景</text>
     </view>
-    <view class="card-subtitle">遗漏超过 15 期标红提醒，进度条反映历史出现热度</view>
+    <view class="card-subtitle">遗漏超过 {{backAnalysis.highOmitLine}} 期标红提醒，进度条反映历史出现热度</view>
 
     <view class="blue-grid">
-      <view class="blue-cell" wx:for="{{blueAnalysis.gridList}}" wx:key="ball">
+      <view class="blue-cell" wx:for="{{backAnalysis.gridList}}" wx:key="ball">
         <text class="ball ball-xs ball-blue">{{item.label}}</text>
         <text class="cell-omit {{item.isHighOmit ? 'cell-omit-hot' : ''}}">遗漏 {{item.omit}} 期</text>
         <view class="bar-track">
@@ -90,17 +105,17 @@
     </view>
   </view>
 
-  <!-- 红球冷热 Top 6 -->
-  <view class="glass-card" wx:if="{{redHotList.length}}">
+  <!-- 前区/红球冷热 Top 6 -->
+  <view class="glass-card" wx:if="{{frontHotList.length}}">
     <view class="card-title-row">
-      <text class="card-title">🔴 红球冷热排行（Top 6）</text>
+      <text class="card-title">🔴 {{frontLabel}}冷热排行（Top 6）</text>
     </view>
-    <view class="card-subtitle">近 50 期高频活跃红球与当前最长遗漏红球</view>
+    <view class="card-subtitle">近 50 期高频活跃{{frontLabel}}与当前最长遗漏{{frontLabel}}</view>
 
     <view class="red-rank-block">
-      <view class="rank-label">近 50 期最热红球</view>
+      <view class="rank-label">近 50 期最热{{frontLabel}}</view>
       <view class="rank-list">
-        <view class="rank-chip" wx:for="{{redHotList}}" wx:key="ball">
+        <view class="rank-chip" wx:for="{{frontHotList}}" wx:key="ball">
           <text class="ball ball-xs ball-red">{{item.label}}</text>
           <text class="rank-meta">{{item.recentCount}}次</text>
         </view>
@@ -108,9 +123,9 @@
     </view>
 
     <view class="red-rank-block">
-      <view class="rank-label">当前遗漏最长红球</view>
+      <view class="rank-label">当前遗漏最长{{frontLabel}}</view>
       <view class="rank-list">
-        <view class="rank-chip" wx:for="{{redColdList}}" wx:key="ball">
+        <view class="rank-chip" wx:for="{{frontColdList}}" wx:key="ball">
           <text class="ball ball-xs ball-red">{{item.label}}</text>
           <text class="rank-meta rank-meta-cold">遗漏{{item.omit}}期</text>
         </view>
