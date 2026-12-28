@@ -1,0 +1,362 @@
+:root {
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #202734;
+  background: #f5f6f8;
+  --accent: #d62c3b;
+  --muted: #677184;
+  --line: #e6e8ee;
+  --gap: 20px;
+  --pad: 24px;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, ol { margin: 0 }
+button, input { color: inherit; font: inherit; min-width: 0; background: transparent; padding: 0; border: none }
+button, .about, h1, h2, .draw time, .coverage div, .legend span, .chart-title, .chart h3 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+button { cursor: pointer; white-space: nowrap; transition: background .15s, color .15s }
+button:hover:not(:disabled) { color: var(--accent) }
+button:disabled { color: #bec4cd; cursor: default }
+button:focus-visible, .field:focus-within, input[type="date"]:focus-visible {
+  outline: 3px solid #7fafff;
+  outline-offset: 2px;
+}
+h1 { font-size: 22px; letter-spacing: -.04em; gap: 11px }
+h2 { font-size: 18px; line-height: 1.4; gap: 9px }
+h3 { font-size: 15px }
+svg { flex: none }
+.wrap { width: min(1216px, 94%); margin: 0 auto }
+.muted, .about, .chart-title > span, footer { font-size: 13px; color: var(--muted) }
+header { background: white; border-bottom: 1px solid var(--line) }
+.masthead, .masthead nav { display: flex; align-items: center }
+.masthead { min-height: 72px; gap: 64px }
+.logo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  background: linear-gradient(145deg,#ff5753,#d81f35);
+  box-shadow: 0 3px 6px #c5203321;
+  padding: 7px;
+  border-radius: 10px;
+  transform: rotate(-10deg);
+}
+.logo i { background: white; width: 7px; height: 7px; border-radius: 50% }
+.masthead nav { gap: 28px; align-self: stretch }
+.masthead nav button { position: relative; padding: 0 6px; height: 100%; font-size: 16px; font-weight: 550; color: #596375 }
+.masthead nav button[aria-pressed="true"] { color: var(--accent); font-weight: 700 }
+.masthead [aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  border-radius: 3px 3px 0 0;
+  width: 100%;
+  height: 3px;
+  background: currentColor;
+}
+.about { margin-left: auto; min-height: 40px }
+dialog { border: none; width: min(420px, 92%); border-radius: 16px; padding: 0; color: inherit }
+dialog::backdrop { background: #151d3066 }
+dialog article { padding: 24px }
+dialog .section-title { padding: 0 }
+dialog button { width: 32px; height: 32px; border-radius: 8px; background: #f6f7fa }
+dialog h3 { margin: 20px 0 6px }
+dialog p { margin-top: 6px; color: #525e70; line-height: 1.8 }
+main.wrap { display: grid; gap: var(--gap); padding-top: 26px; grid-template-columns: minmax(0, 1fr) }
+.panel {
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: white;
+  box-shadow: 0 2px 6px #1b273908;
+  min-width: 0;
+}
+
+/* 最新一期与右侧收录范围组成一张带打孔线的票面。 */
+.ticket {
+  display: flex;
+  align-items: center;
+  min-height: 168px;
+  background: linear-gradient(110deg, #fff5f2, #fff 33%, #fff 65%, #fff6f3);
+  border-color: #f2dedc;
+}
+.draw { display: grid; justify-items: start; gap: 5px; padding-left: 3%; flex-shrink: 0 }
+.draw h2 { color: #c52933; padding: 3px 10px; border-radius: 6px; background: #ffe4e1; font-size: 13px }
+.draw strong { font-size: clamp(22px, 2vw, 28px); letter-spacing: .01em; margin: 2px 0 }
+.draw time { font-size: 13px; color: #626d7e }
+.coverage {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  align-self: stretch;
+  gap: 4px;
+  padding: 0 3%;
+  border-left: 2px dashed #f2d3ce;
+  color: #626576;
+  background: repeating-radial-gradient(ellipse at 138% 124%, #f7b1a82b 0 1px, transparent 1.5px 7px);
+  border-radius: 0 16px 16px 0;
+}
+.coverage::before, .coverage::after {
+  position: absolute;
+  content: "";
+  left: -10px;
+  width: 18px;
+  height: 9px;
+  border: 1px solid #f2dedc;
+  background: #f5f6f8;
+}
+.coverage::before { top: -1px; border-top: none; border-radius: 0 0 20px 20px }
+.coverage::after { bottom: -1px; border-bottom: none; border-radius: 20px 20px 0 0 }
+.coverage strong { font-size: 24px; color: #232b38 }
+.coverage span { font-size: 13px; white-space: nowrap }
+.front { --color: #d52837; --tint: #fff0ef; --bar: #fc7776; --end: #ffa19c }
+.back { --color: #2365c8; --tint: #eaf3ff; --bar: #5c9af9; --end: #8cbaff }
+.balls, .numbers { display: flex; align-items: center; gap: var(--space) }
+.balls { --space: clamp(4px, .55vw, 8px); --size: clamp(28px, 2.5vw, 32px); gap: calc(var(--space) + 8px) }
+.ball {
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  font: 600 14px/1 Arial, sans-serif;
+  color: var(--color);
+  background: var(--tint);
+}
+.balls.large { margin: 0 auto; --size: clamp(46px, 4.85vw, 64px); --space: clamp(8px, 1vw, 14px); gap: calc(var(--space) * 2) }
+.large > div { display: grid; gap: 10px }
+.zone-label { display: none }
+.large .zone-label {
+  display: flex;
+  order: 1;
+  justify-content: center;
+  align-items: center;
+  color: var(--color);
+  font-size: 12px;
+  gap: 8px;
+}
+.zone-label::before, .zone-label::after { content: ""; height: 1px; flex: 1; background: currentColor; opacity: .2 }
+.large .ball {
+  background: radial-gradient(ellipse at 38% 15%, #ff7369, #f34043 49%, #d82035 90%);
+  color: white;
+  font-size: calc(var(--size) * .45);
+  box-shadow: inset 0 2px 3px #ffffff50, 0 5px 9px #e7303c26;
+  text-shadow: 0 1px 1px #77080933;
+}
+.large .back .ball {
+  background: radial-gradient(ellipse at 38% 15%, #71b1ff, #3b81fa 49%, #205ccb 90%);
+  box-shadow: inset 0 2px 3px #ffffff50, 0 5px 9px #2266e626;
+}
+
+/* 筛选表单 */
+.filters, .issue, .dates, .actions, .field { display: flex; align-items: center; gap: 12px }
+.filters { padding: 18px var(--pad); gap: 3%; flex-wrap: wrap; row-gap: 10px }
+.issue, .dates { flex: 1; min-width: 0; white-space: nowrap; font-weight: 500 }
+.dates { flex: 1.7 }
+.field, input[type="date"], .actions button, .primary {
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid #dce0e7;
+  padding: 0 12px;
+  font-weight: 400;
+}
+.field, .date { flex: 1; min-width: 0; background: #fff }
+.date { position: relative; display: flex; align-items: center }
+.date input { width: 100% }
+.date span { position: absolute; left: 12px; color: #707b8e; font-weight: 400; pointer-events: none }
+.date:focus-within span { display: none }
+.date:not(:focus-within) input:not(:only-child) { color: transparent }
+.field { gap: 8px }
+.field svg, input::placeholder { color: #828b9b; opacity: 1 }
+.field input { width: 100%; outline: none; height: 100% }
+input[type="date"] { position: relative; color: #455062; font-family: inherit; cursor: pointer }
+input::-webkit-calendar-picker-indicator { opacity: .6; cursor: pointer; margin: 0; padding: 0 }
+.until { color: var(--muted); font-weight: 400 }
+.actions button, .primary { padding: 0 20px; font-weight: 500 }
+.primary, button.primary:hover:not(:disabled) { color: white; background: var(--accent); border-color: var(--accent) }
+button.primary:hover:not(:disabled) { background: #be2031 }
+.filters [role="alert"] { color: var(--accent); flex-basis: 100% }
+
+/* 历史记录 */
+.results { position: relative; scroll-margin-top: 12px }
+.columns { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--gap) }
+.section-title { display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 20px var(--pad) }
+.section-title h2 svg { color: var(--accent); stroke-width: 2.3 }
+.records { align-self: start; overflow: hidden }
+.jump { display: none }
+.records, .frequency { scroll-margin-top: 10px }
+.records:focus, .frequency:focus { outline: none }
+.table-head, .records li { display: grid; align-items: center; grid-template-columns: 22% 26% 1fr; padding: 0 var(--pad) }
+.table-head { font-size: 13px; color: var(--muted); background: #f7f8fa; min-height: 40px }
+.legend { display: flex; gap: 18px }
+.legend span::before, .chart h3::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--bar) }
+.records ol { padding: 0 }
+.records li { border-bottom: 1px solid #eef0f4; min-height: 53px }
+.records li:hover { background: #fafbfc }
+.records li time { color: #525e71 }
+.records li strong { font-weight: 600; letter-spacing: .02em }
+.pagination { margin-top: auto; display: flex; justify-content: center; align-items: center; gap: 6px; padding: 18px 0 }
+.pagination button, .pagination span { width: 34px; height: 34px; font-size: 13px; border-radius: 7px }
+.pagination span { display: grid; place-items: center; width: 24px }
+.pagination button { border: 1px solid var(--line) }
+.pagination [aria-current], .pagination button:hover:not(:disabled) { background: #fff1ef; border-color: #ffb9b6; color: var(--accent) }
+
+/* 两个分区都从零起算，同一分区分行后共用刻度。 */
+.frequency { padding: 0 var(--pad) var(--pad) }
+.frequency .section-title { padding: 17px 0 0 }
+.frequency [role="group"] { border-radius: 8px; background: #f1f3f6; padding: 3px; display: flex }
+.frequency button { font-size: 12px; padding: 4px 12px; color: var(--muted); border-radius: 6px }
+.frequency [aria-pressed="true"] { color: #293141; background: white; box-shadow: 0 1px 4px #263a5420; font-weight: 600 }
+.frequency .muted { margin-top: 4px }
+.chart-title { display: flex; justify-content: start; margin-top: 16px; gap: 10px }
+.chart-title > span { font-size: 12px }
+.chart + .chart { margin-top: 38px; border-top: 1px solid var(--line); padding-top: 1px }
+.unit { margin-left: auto }
+.plot {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  height: 88px;
+  margin: 25px 0 0 30px;
+  font: 11px/1.3 Arial, sans-serif;
+  color: #697386;
+}
+.plot + .plot { margin-top: 49px }
+.plot:last-child { margin-bottom: 24px }
+.guide { position: absolute; width: 100%; border-top: 1px dashed #e8ebf0 }
+.guide:first-child { border-top: 1px solid #dce0e6 }
+.guide span { position: absolute; right: calc(100% + 7px); transform: translateY(-55%) }
+.column { display: flex; justify-content: center; align-items: end; position: relative }
+.number { position: absolute; top: calc(100% + 6px); color: #525e71; font-size: 12px }
+.bar { background: linear-gradient(var(--bar), var(--end)); width: min(16px, 63%); border-radius: 4px 4px 0 0; position: relative }
+.bar span { position: absolute; left: 50%; bottom: calc(100% + 3px); transform: translateX(-50%); color: #424d5f }
+.column:hover .bar { background: var(--color) }
+.column:hover span { color: var(--color); font-weight: bold }
+.feedback { display: grid; justify-items: center; align-content: center; gap: 12px; padding: 36px 16px; color: var(--muted); text-align: center; min-height: 210px }
+.feedback h3 { color: #343f50 }
+.loading::before { content: ""; border: 2px solid #f3d1d2; border-top-color: var(--accent); border-radius: 50%; width: 24px; height: 24px; animation: spin .8s linear infinite }
+.overlay { position: absolute; inset: 0; z-index: 1; background: #f5f6f8dc; border-radius: 16px }
+@keyframes spin { to { transform: rotate(360deg) } }
+@media (prefers-reduced-motion: reduce) { .loading::before { animation: none } }
+footer { padding: 4px 0 28px; text-align: center }
+
+@media (max-width: 1160px) {
+  :root { --pad: 18px; --gap: 16px }
+  .wrap { width: 96% }
+  .table-head, .records li { grid-template-columns: 20% 25% 1fr }
+  .filters { column-gap: 2% }
+  .coverage { padding: 0 2% }
+  .plot { font-size: 10px; margin-left: 24px }
+  .actions button { padding: 0 16px }
+}
+@media (max-width: 980px) {
+  .wrap { width: min(94%, 820px) }
+  .columns { grid-template-columns: minmax(0, 1fr) }
+  .jump { display: inline-block; color: #b52130; text-decoration: none; font-size: 12px; padding: 6px 0; margin: -6px 0 }
+  .records .jump { order: 1 }
+  .frequency .muted { display: flex; justify-content: space-between }
+  .coverage { padding: 9px 0; width: 100%; display: flex; align-items: center; justify-content: center; gap: 16px; border: 0; border-top: 1px dashed #f2d3ce; border-radius: 0 0 16px 16px }
+  .coverage::before, .coverage::after { display: none }
+  .coverage strong { font-size: 16px }
+  .ticket { flex-wrap: wrap; padding-top: 22px; row-gap: 16px }
+  .draw { padding-left: 5% }
+  .balls.large { --size: clamp(44px, 6.2vw, 56px); --space: 1.25vw }
+  .issue, .dates, .actions, .field { gap: 8px }
+  .field, input[type="date"] { padding: 0 8px }
+  .date span { left: 8px }
+  .actions button { padding: 0 12px }
+  .field svg { display: none }
+  .table-head, .records li { grid-template-columns: 23% 27% 1fr }
+  .balls:not(.large) { --size: 32px; --space: 8px }
+  .plot { font-size: 12px; margin-left: 30px; height: 108px }
+  .bar { width: min(22px, 65%) }
+}
+@media (max-width: 820px) {
+  .issue { flex-basis: 100% }
+  .field svg { display: block }
+  .issue > span:first-child { width: 56px }
+  .filters { padding: 14px var(--pad) }
+  .table-head, .records li { grid-template-columns: 20% 26% 1fr }
+  .balls:not(.large) { --size: 30px; --space: 6px }
+}
+@media (max-width: 680px) {
+  :root { --pad: 16px; --gap: 12px }
+  main.wrap { padding-top: 14px }
+  .masthead { min-height: 60px; gap: 22px }
+  h1 { font-size: 18px; gap: 8px }
+  .logo { padding: 6px; border-radius: 8px; gap: 4px }
+  .logo i { width: 5px; height: 5px }
+  .masthead nav { gap: 16px }
+  .masthead nav button { font-size: 15px; padding: 0 2px }
+  .about { font-size: 12px; gap: 4px }
+  .ticket { padding-top: 16px; gap: 14px }
+  .draw { display: flex; width: 100%; align-items: center; padding: 0 var(--pad); gap: 8px }
+  .draw h2 { font-size: 11px; padding: 2px 6px }
+  .draw strong { font-size: 17px; letter-spacing: normal }
+  .draw time { font-size: 12px; margin-left: auto; gap: 4px }
+  .balls.large { --size: min(10vw, 52px); --space: min(1.8vw, 10px) }
+  .large > div { gap: 6px }
+  .zone-label::before, .zone-label::after { display: none }
+  .large .front .zone-label::before, .large .front .zone-label::after { display: block }
+  .coverage { font-size: 12px; gap: 10px; padding: 8px 0 }
+  .coverage strong { font-size: 14px }
+  .coverage div { gap: 4px }
+  .coverage span { font-size: 12px }
+  .dates { flex-basis: 100% }
+  .actions { width: 100% }
+  .actions button { flex: 1 }
+  .section-title { padding: 16px var(--pad) }
+  h2 { font-size: 16px; gap: 6px }
+  .muted { font-size: 12px }
+  .table-head, .records li { grid-template-columns: 19% 24% 1fr; font-size: 13px }
+  .balls:not(.large) { --size: 4.9vw; --space: 1vw }
+  .balls:not(.large) .ball { font-size: 12px }
+  .plot { font-size: 11px; margin-left: 26px; height: 90px }
+}
+@media (max-width: 540px) {
+  .masthead { gap: 18px }
+  .draw time svg { display: none }
+  .table-head { display: none }
+  .records li { display: flex; flex-wrap: wrap; justify-content: space-between; padding: 10px var(--pad); row-gap: 7px }
+  .records li:first-child { border-top: 1px solid var(--line) }
+  .balls:not(.large) { --size: min(8vw, 33px); --space: 1.8vw; width: 100% }
+  .balls:not(.large) .ball { font-size: 14px }
+  .pagination { gap: 4px }
+  .pagination button { width: 8vw; max-width: 36px; height: 34px }
+  .pagination span { width: 16px }
+  .plot { font-size: 11px; margin-left: 24px; height: 82px }
+  .guide span { right: calc(100% + 4px) }
+  .number { font-size: 11px }
+  .frequency { padding-inline: 12px }
+  .frequency button { padding: 5px 10px }
+  .chart-title { gap: 8px }
+  .date span { font-size: 13px }
+  .dates { gap: 5px }
+  .dates > span:first-child { margin-right: 3px }
+  input[type="date"] { font-size: 13px; padding: 0 5px }
+  footer { font-size: 12px }
+}
+@media (max-width: 420px) {
+  .about { font-size: 0; gap: 0; width: 32px }
+  .about svg { width: 19px; height: 19px }
+  .masthead { gap: 9vw }
+  .draw time { font-size: 11px }
+
+  .issue > span:first-child, .dates > span:first-child { display: none }
+  input[type="date"] { padding: 0 7px }
+  .coverage svg { display: none }
+}
+@media (max-width: 370px) {
+  :root { --pad: 10px }
+  .masthead { gap: 5vw }
+  .draw strong { font-size: 15px }
+  .records .muted { font-size: 11px }
+  .records h2 { gap: 4px; font-size: 15px }
+  .draw h2 { padding-inline: 4px }
+  .draw { gap: 4px }
+  .coverage span { font-size: 11px }
+  .plot { font-size: 10px }
+}

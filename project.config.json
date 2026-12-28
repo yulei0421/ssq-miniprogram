@@ -4,6 +4,18 @@
   "packOptions": {
     "ignore": [
       {
+        "value": "api",
+        "type": "folder"
+      },
+      {
+        "value": "vercel.json",
+        "type": "file"
+      },
+      {
+        "value": "web",
+        "type": "folder"
+      },
+      {
         "value": "server",
         "type": "folder"
       },
