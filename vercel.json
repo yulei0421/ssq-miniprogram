@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci --prefix web --include=dev",
+  "buildCommand": "npm run build --prefix web",
+  "outputDirectory": "web/dist",
+  "functions": {
+    "api/history.js": {
+      "includeFiles": "{data/ssq-history.js,data/dlt-history.js,utils/common.js,utils/analyzer.js}"
+    }
+  }
+}
