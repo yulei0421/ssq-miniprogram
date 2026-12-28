@@ -6,7 +6,10 @@
   "outputDirectory": "web/dist",
   "functions": {
     "api/history.js": {
-      "includeFiles": "{data/ssq-history.js,data/dlt-history.js,utils/common.js,utils/analyzer.js}"
+      "includeFiles": "{data/ssq-history.js,data/dlt-history.js,utils/common.js,utils/analyzer.js,web/server.js,web/prediction.js}"
+    },
+    "api/prediction.js": {
+      "includeFiles": "{data/ssq-history.js,data/dlt-history.js,utils/common.js,utils/analyzer.js,web/server.js,web/prediction.js}"
     }
   }
 }
